@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speech emotion recognition</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>How does that voice sound?</h1>
+    <p>Record a sentence or open an audio file. The model listens for one of seven emotions.</p>
+  </header>
+
+  <section class="deck" aria-label="Audio input">
+    <canvas id="wave" height="150" aria-label="Waveform of the current recording"></canvas>
+    <ol id="timeline" aria-label="Emotion over time" hidden></ol>
+    <div class="controls">
+      <button id="record" type="button">Record</button>
+      <label class="button" tabindex="0" id="open-label">Open file
+        <input id="file" type="file" accept="audio/*" hidden>
+      </label>
+      <audio id="player" controls hidden></audio>
+    </div>
+    <div class="samples" id="samples" hidden><span>Or try a sample:</span></div>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="result" hidden aria-live="polite">
+    <div class="verdict">
+      <h2 id="emotion"></h2>
+      <p id="confidence"></p>
+    </div>
+    <table class="bars">
+      <caption>Probability of each emotion</caption>
+      <tbody id="bars"></tbody>
+    </table>
+  </section>
+
+  <section id="features" hidden>
+    <h3>What the model sees</h3>
+    <p>MFCCs of the speech: time runs left to right, coefficients bottom to top.
+       They describe the shape of the sound, not the words. Long recordings show
+       three seconds from the middle.</p>
+    <canvas id="mfcc" height="200" role="img" aria-label="Heat map of MFCC values"></canvas>
+    <p class="scale"><span>below average</span><i></i><span>above average</span></p>
+  </section>
+
+  <section id="history-section" hidden>
+    <h3>This session</h3>
+    <table class="history">
+      <thead><tr><th>Source</th><th>Heard as</th><th>Probability</th></tr></thead>
+      <tbody id="history"></tbody>
+    </table>
+  </section>
+
+  <section id="reliability" hidden>
+    <h3>How far to trust it</h3>
+    <p id="reliability-text"></p>
+    <table class="bars">
+      <caption>Share of each emotion recognised correctly, on speakers not used in training</caption>
+      <tbody id="recall"></tbody>
+    </table>
+    <p>The training voices are actors reading fixed sentences in English and German.
+       Everyday speech is usually subtler, so expect more mistakes on your own voice.</p>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
